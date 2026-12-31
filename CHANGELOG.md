@@ -3,6 +3,12 @@
 The version is `YREMOTE_KIT_VERSION_*` in `engine/kit.h`; `tools/check.sh` holds the two together. Before 1.0 a minor
 version may change the interface; what an app has to do about it is said here.
 
+## 0.1.2 (2026-12-31)
+
+- iOS, `RemoteFiles`: a folder touched in a folder's page is gone into. It was only chosen: the list chose by name, a String,
+  and the link's value is a String too, which SwiftUI takes for the choice. The list chooses only while things are picked now.
+- libyremote 0.2.2: a folder's list that waited for good now and then (the computer's side).
+
 ## 0.1.1 (2026-12-31)
 
 - Android: `look` compares the state member by member, no more with `memcmp` of the whole struct: the bytes between the

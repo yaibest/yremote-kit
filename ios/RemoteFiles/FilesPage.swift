@@ -107,7 +107,8 @@ struct FolderView: View {
 
     var body: some View {
         let shown = folder.entries.filter { hidden || !$0.hidden }
-        List(selection: $picked) {
+        // (only then: a link whose value is of the kind a list chooses is chosen by a touch, not gone into)
+        List(selection: editing.isEditing ? $picked : nil) {
             ForEach(shown) { e in row(e).selectionDisabled(!e.usable) }
             if folder.left > 0 { Text(w(.leftOut("\(folder.left)"))).font(.footnote).foregroundStyle(.secondary) }
         }
