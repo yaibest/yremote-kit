@@ -1,0 +1,17 @@
+# Changes
+
+The version is `YREMOTE_KIT_VERSION_*` in `engine/kit.h`; `tools/check.sh` holds the two together. Before 1.0 a minor
+version may change the interface; what an app has to do about it is said here.
+
+## 0.1.0 (2026-12-31)
+
+The first: out of YRemote's phone apps, which use it from now on.
+
+- `RemoteScreen` and `RemoteFiles` for iOS 17+, `:yremote-screen` and `:yremote-files` for Android 8+. No words of their
+  own, no account, no list of computers.
+- In by a one-time grant (libyremote 0.2.0), by number or straight, with every kind of no told apart, and going on with
+  another grant after a break.
+- The files alone, without the picture.
+- `engine/kit.cmake`, `tools/build-engine.sh`: the engine in one library with an app's own that uses libnpf too;
+  `tools/one-copy.sh` checks that each is in it once.
+- The smallest app on each system, with a test.

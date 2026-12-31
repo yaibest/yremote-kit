@@ -1,0 +1,86 @@
+// The kit's words in this app's language (here: English). The when has every one: a word added to the kit stops the build here.
+package org.example.kitviewer
+
+import best.yai.yremote.files.FilesWord
+import best.yai.yremote.files.FilesWords
+import best.yai.yremote.screen.BoardWords
+
+/** (the shortcuts in the order of YR_SC_*, libyremote viewer/keypad.h) */
+val boardWords = BoardWords(listOf("Type", "Shortcuts", "Keys"), "Hide the keyboard",
+    listOf("Copy", "Paste", "Cut", "Undo", "Redo", "Select all", "Save", "Find", "Switch app", "All windows", "Desktop", "New tab", "Close", "Quit",
+                "Full screen", "Reload", "Screenshot", "Tasks", "Start", "Input method"))
+
+val words = FilesWords { w, a ->
+    when (w) {
+        FilesWord.OK -> "OK"
+        FilesWord.CANCEL -> "Cancel"
+        FilesWord.DONE -> "Done"
+        FilesWord.RETRY -> "Try again"
+        FilesWord.BACK -> "Back"
+        FilesWord.MENU -> "More"
+        FilesWord.FILES_NOT_GRANTED -> "Files are not allowed"
+        FilesWord.NOT_GRANTED_D -> "The grant this app came with does not include them."
+        FilesWord.PLACES -> "Folders"
+        FilesWord.DISKS -> "Disks"
+        FilesWord.PLACE_HOME -> "Home"
+        FilesWord.PLACE_DESKTOP -> "Desktop"
+        FilesWord.PLACE_DOCUMENTS -> "Documents"
+        FilesWord.PLACE_DOWNLOADS -> "Downloads"
+        FilesWord.ROOM -> "${a[0]} free"
+        FilesWord.FOLDER_EMPTY -> "Nothing in this folder"
+        FilesWord.LEFT_OUT -> "${a[0]} more are not shown"
+        FilesWord.HIDDEN -> "Show hidden files"
+        FilesWord.RELOAD -> "Reload"
+        FilesWord.SELECT -> "Select"
+        FilesWord.SELECT_N -> "${a[0]} selected"
+        FilesWord.NEW_FOLDER -> "New folder"
+        FilesWord.RENAME -> "Rename"
+        FilesWord.NAME -> "Name"
+        FilesWord.TRASH -> "Move to Trash"
+        FilesWord.TRASH_ASK -> "Move ${a[0]} to the Trash?"
+        FilesWord.TRASH_FAILED -> "${a[0]} could not be moved to the Trash: ${a[1]}"
+        FilesWord.DOWNLOAD -> "Download"
+        FilesWord.UPLOAD -> "Send here"
+        FilesWord.UPLOAD_FILES -> "From Files"
+        FilesWord.UPLOAD_PHOTOS -> "From Photos"
+        FilesWord.TRANSFERS -> "Transfers"
+        FilesWord.TRANSFERS_EMPTY -> "No transfers"
+        FilesWord.TRANSFERS_CLEAR -> "Clear"
+        FilesWord.TRANSFERS_WHERE -> "Downloads are in Download/Kit Viewer."
+        FilesWord.PAUSE -> "Pause"
+        FilesWord.RESUME -> "Go on"
+        FilesWord.SHOW -> "Show"
+        FilesWord.SHARE -> "Share"
+        FilesWord.TK_WAITING -> "Waiting"
+        FilesWord.TK_PAUSED -> "Paused"
+        FilesWord.TK_LOCKED -> "Waits: the computer is locked"
+        FilesWord.TK_LOST -> "Waits for the connection"
+        FilesWord.TK_DONE -> "Done"
+        FilesWord.TK_STOPPED -> "Stopped"
+        FilesWord.TK_SOME_FAILED -> "Done, ${a[0]} failed"
+        FilesWord.TK_FAILED -> "Failed: ${a[0]}"
+        FilesWord.TK_ASK -> "${a[0]} are there already"
+        FilesWord.TK_OVER -> "Replace"
+        FilesWord.TK_BOTH -> "Keep both"
+        FilesWord.TK_SKIP -> "Skip"
+        FilesWord.FILES_FULL -> "Too many transfers at once"
+        FilesWord.FS_NOENT -> "It is not there any more"
+        FilesWord.FS_DENIED -> "Not allowed"
+        FilesWord.FS_EXISTS -> "There is one of that name"
+        FilesWord.FS_LINK -> "It is behind a link"
+        FilesWord.FS_KIND -> "Not a file or a folder"
+        FilesWord.FS_NAME -> "The name is not possible there"
+        FilesWord.FS_FULL -> "The disk is full"
+        FilesWord.FS_NOTRASH -> "There is no Trash there"
+        FilesWord.FS_BUSY -> "The computer is busy"
+        FilesWord.FS_LOCKED -> "The computer is locked"
+        FilesWord.FS_REFUSED -> "The computer does not allow it"
+        FilesWord.FS_SLOW -> "It takes long"
+        FilesWord.FS_UNAVAILABLE -> "The computer cannot do it now"
+        FilesWord.FS_LOST -> "The connection was lost"
+        FilesWord.FS_IO -> "The disk could not be read or written"
+        FilesWord.TW_BAD -> "It arrived damaged"
+        FilesWord.TW_CHANGED -> "It changed meanwhile"
+        FilesWord.TW_MANY -> "Too many files"
+    }
+}

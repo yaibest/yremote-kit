@@ -1,0 +1,44 @@
+# The kit's two frameworks for an app's XcodeGen project:
+#   include:
+#     - path: <yremote-kit>/ios/kit.yml
+#       relativePaths: true
+# The app gives RemoteScreen its engine, the one library tools/build-engine.sh made for it:
+#   targets:
+#     RemoteScreen:
+#       dependencies: [{ framework: <out>/YRemoteEngine.xcframework, embed: false }]
+# and links the system's frameworks below too (they are static: what they need is linked into the app).
+targets:
+  # the picture, the fingers and the keyboard
+  RemoteScreen:
+    type: framework.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [RemoteScreen]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: best.yai.yremote.screen
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - sdk: VideoToolbox.framework
+      - sdk: CoreMedia.framework
+      - sdk: CoreVideo.framework
+      - sdk: Accelerate.framework
+      - sdk: AudioToolbox.framework
+      - sdk: Security.framework
+      - sdk: SystemConfiguration.framework
+  # the computer's files and what is being moved
+  RemoteFiles:
+    type: framework.static
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [RemoteFiles]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: best.yai.yremote.files
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: RemoteScreen

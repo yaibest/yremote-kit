@@ -1,0 +1,15 @@
+# What the modules here are built with. An app adds this catalog as "kit" (docs/building.md) and gives the plugins by its own.
+[versions]
+composeBom = "2026.12.00"
+activity = "1.13.0"
+icons = "1.7.8"
+coreKtx = "1.20.0"
+
+[libraries]
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+compose-ui = { group = "androidx.compose.ui", name = "ui" }
+compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+compose-icons = { group = "androidx.compose.material", name = "material-icons-extended", version.ref = "icons" }
+core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity" }

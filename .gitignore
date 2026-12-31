@@ -1,0 +1,8 @@
+build*/
+.gradle/
+local.properties
+.DS_Store
+# made by xcodegen from project.yml
+*.xcodeproj/
+examples/ios/Viewer/Info.plist
+.cxx/

@@ -1,0 +1,44 @@
+# Each push and pull request: what can be seen without building (tools/check.sh), then the engine and the example for each
+# system, compiled, with libyremote at the commit of deps.lock. Not run here: the examples' tests, which need a host
+# beside them (YRemote's tools/lab/kit-check.sh).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - run: tools/check.sh
+      - run: HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+      - run: tools/fetch-deps.sh
+      - run: tools/build.sh ios
+
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NDK_VERSION: 28.2.13676358   # (examples/android/app/build.gradle.kts's)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb   # v6.5.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880   # v6.3.0
+        with: { distribution: temurin, java-version: '21' }
+      - name: Android SDK parts
+        run: |
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" "cmake;3.22.1" "platforms;android-37.1" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - run: tools/fetch-deps.sh
+      - run: tools/build.sh android

@@ -1,0 +1,19 @@
+An app built with yremote-kit has these in it. Their licences are permissive and ask for their text to go with the app; the
+path is where the text is, in the folder a program keeps them in (docs/building.md).
+
+In the engine:
+
+- libyremote: Apache-2.0. libyremote/LICENSE.
+- Opus: BSD 3-Clause, Xiph.Org, Skype Limited, Octasic and the others named there. libyremote/third_party/opus/COPYING.
+- zstd: BSD 3-Clause, Meta Platforms, Inc. and affiliates. libyremote/third_party/zstd/LICENSE.
+- libnpf: MIT, Peter Wang. libnpf/LICENSE. In it AnLiu: libnpf/third_party/anliu/LICENSE; Mbed TLS (used under Apache-2.0):
+  libnpf/third_party/mbedtls/LICENSE.
+- ybase: Apache-2.0. ybase/LICENSE, ybase/NOTICE.
+- libuv: MIT and the others named there. libuv/LICENSE, libuv/LICENSE-extra.
+- yyjson: MIT. yyjson/LICENSE.
+- Monocypher: BSD 2-Clause or CC0. monocypher/LICENCE.md.
+
+On Android also what Gradle fetches (android/kit.versions.toml): AndroidX, Jetpack Compose, Material Components, Kotlin and
+its libraries: Apache-2.0.
+
+In this repository itself, for the examples only: the Gradle wrapper (examples/android/gradlew, gradle/wrapper), Apache-2.0.
