@@ -211,14 +211,19 @@ F(jbyteArray, regrant)(JNIEnv *e, jclass k, jlong h, jbyteArray give, jbyteArray
 }
 F(void, close)(JNIEnv *e, jclass k, jlong h) { yr_phone_close(PH(h)->p); free(PH(h)); }
 
+/* every member said below (not memcmp: the bytes between them are anything); tasks is a sign, not a state */
+static bool looks_same(const yr_phone_looks *a, const yr_phone_looks *b) {
+    return a->state == b->state && !strcmp(a->why, b->why) && a->refused == b->refused && a->wants_grant == b->wants_grant && !strcmp(a->host_name, b->host_name) &&
+           a->grant == b->grant && a->host_os == b->host_os && a->cursor == b->cursor && a->ndisplays == b->ndisplays && a->display == b->display &&
+           a->mods == b->mods && a->locked == b->locked && a->files == b->files && a->terms == b->terms && a->sas == b->sas && a->modes == b->modes;
+}
 /* NULL: as it was at the last look */
 F(jbyteArray, look)(JNIEnv *e, jclass k, jlong h) {
     session *x = PH(h);
     yr_phone_looks l;
     yr_phone_look(x->p, &l);
-    if (x->said && !l.tasks && !memcmp(&l, &x->seen, sizeof l)) return NULL;
+    if (x->said && !l.tasks && looks_same(&l, &x->seen)) return NULL;
     x->seen = l;
-    x->seen.tasks = false;
     x->said = true;
     yyjson_mut_val *o;
     yyjson_mut_doc *d = obj(&o);

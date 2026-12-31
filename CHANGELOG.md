@@ -3,6 +3,12 @@
 The version is `YREMOTE_KIT_VERSION_*` in `engine/kit.h`; `tools/check.sh` holds the two together. Before 1.0 a minor
 version may change the interface; what an app has to do about it is said here.
 
+## 0.1.1 (2026-12-31)
+
+- Android: `look` compares the state member by member, no more with `memcmp` of the whole struct: the bytes between the
+  members are not specified, so what had not changed could be told again.
+- libyremote 0.2.1.
+
 ## 0.1.0 (2026-12-31)
 
 The first: out of YRemote's phone apps, which use it from now on.

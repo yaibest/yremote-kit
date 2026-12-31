@@ -1,4 +1,4 @@
 # What yremote-kit is built with when it is checked out alone (tools/fetch-deps.sh); in a program's third_party/ the ones
 # beside it are used. name, where, the commit: the one YRemote pins, it goes up with its. The libraries libyremote needs
 # are in its own deps.lock.
-libyremote https://github.com/yaibest/libyremote.git 76397edb7872bc73c1b08d925fc7776cd4a1788e
+libyremote https://github.com/yaibest/libyremote.git 576693a048ab27dbc19c866e1088c429023aa366

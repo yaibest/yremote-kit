@@ -5,7 +5,7 @@
 
 #define YREMOTE_KIT_VERSION_MAJOR 0
 #define YREMOTE_KIT_VERSION_MINOR 1
-#define YREMOTE_KIT_VERSION_PATCH 0
+#define YREMOTE_KIT_VERSION_PATCH 1
 
 void yremote_kit_start(void);
 
