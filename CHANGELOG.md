@@ -3,6 +3,10 @@
 The version is `YREMOTE_KIT_VERSION_*` in `engine/kit.h`; `tools/check.sh` holds the two together. Before 1.0 a minor
 version may change the interface; what an app has to do about it is said here.
 
+## 0.1.3 (2026-12-31)
+
+- libyremote 0.3.1 (0.3.0, the files and the ports without the picture, with 0.2.2 in it). Nothing changes for an app.
+
 ## 0.1.2 (2026-12-31)
 
 - iOS, `RemoteFiles`: a folder touched in a folder's page is gone into. It was only chosen: the list chose by name, a String,
